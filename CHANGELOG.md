@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- `getBrowserPackages` returns the package name of every installed web browser
+
 ## 2.0.0 - 2026-07-24
 
 - **Breaking:** `openApp` now accepts an `AppInfo`
