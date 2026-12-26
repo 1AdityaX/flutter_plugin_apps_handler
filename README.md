@@ -22,7 +22,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  apps_handler: ^2.0.0
+  apps_handler: ^2.1.0
 ```
 
 ### Platform Support
@@ -104,6 +104,15 @@ Future<void> checkAppInstallation(String packageName) async {
 }
 ```
 
+### List the Installed Browsers
+
+```dart
+Future<void> listBrowsers() async {
+  final browsers = await AppsHandler.getBrowserPackages();
+  print('Browsers: ${browsers.join(', ')}');
+}
+```
+
 ### Launch an Application
 
 ```dart
@@ -177,6 +186,11 @@ static Future<AppInfo?> getApp(
 ##### `isAppInstalled`
 ```dart
 static Future<bool> isAppInstalled(String packageName)
+```
+
+##### `getBrowserPackages`
+```dart
+static Future<List<String>> getBrowserPackages()
 ```
 
 ##### `openApp`
