@@ -61,6 +61,12 @@ class AppsHandler {
     });
   }
 
+  /// Returns the package name of every installed web browser
+  static Future<List<String>> getBrowserPackages() async {
+    return await _channel.invokeListMethod<String>('getBrowserPackages') ??
+        const [];
+  }
+
   /// Opens an installed application
   ///
   /// Returns true if the app was launched successfully

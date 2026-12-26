@@ -48,6 +48,17 @@ void main() {
     });
   });
 
+  test('lists the installed browsers', () async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return ['com.android.chrome'];
+    });
+
+    expect(await AppsHandler.getBrowserPackages(), ['com.android.chrome']);
+    expect(calls.single.method, 'getBrowserPackages');
+  });
+
   test('reads the resolved launcher activity', () {
     final app = AppInfo.fromMap(_appMap);
 
