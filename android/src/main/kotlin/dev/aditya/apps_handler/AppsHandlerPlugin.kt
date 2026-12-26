@@ -85,6 +85,7 @@ class AppsHandlerPlugin : FlutterPlugin, MethodCallHandler {
                         val isInstalled = appsService.isAppInstalled(packageName)
                         result.success(isInstalled)
                     }
+                    "getBrowserPackages" -> result.success(appsService.getBrowserPackages())
                     "openApp" -> {
                         val packageName = call.argument<String>("package_name")
                         val activityName = call.argument<String>("activity_name")

@@ -94,6 +94,23 @@ class AppsService(private val context: Context) {
         }
     }
 
+    // Only a browser answers a web address that names no host; an app that
+    // opens its own links names the hosts it handles.
+    suspend fun getBrowserPackages(): List<String> = withContext(Dispatchers.IO) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.fromParts("http", "", null))
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+        val activities = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.queryIntentActivities(
+                intent,
+                PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong())
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.queryIntentActivities(intent, PackageManager.MATCH_ALL)
+        }
+        activities.map { it.activityInfo.packageName }.distinct()
+    }
+
     fun uninstallApp(packageName: String): Boolean {
         return try {
             context.startActivity(
