@@ -1,4 +1,4 @@
-package dev.aditya.apps_handler
+package dev.apps_handler
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

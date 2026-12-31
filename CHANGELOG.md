@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 - 2026-12-31
+
+- The Android classes moved from `dev.aditya.apps_handler` to
+  `dev.apps_handler`; the Dart API is unchanged
+
 ## 2.1.0
 
 - `getBrowserPackages` returns the package name of every installed web browser

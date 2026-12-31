@@ -1,4 +1,4 @@
-group = "dev.aditya.apps_handler"
+group = "dev.apps_handler"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -29,7 +29,7 @@ if (agpMajor < 9) {
 }
 
 android {
-    namespace = "dev.aditya.apps_handler"
+    namespace = "dev.apps_handler"
 
     compileSdk = 36
 

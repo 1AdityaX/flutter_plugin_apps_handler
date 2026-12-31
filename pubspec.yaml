@@ -1,6 +1,6 @@
 name: apps_handler
 description: A Flutter plugin to manage and monitor installed applications on Android devices.
-version: 2.1.0
+version: 2.1.1
 homepage: https://github.com/1AdityaX/flutter_plugin_apps_handler
 
 environment:
@@ -20,5 +20,5 @@ flutter:
   plugin:
     platforms:
       android:
-        package: dev.aditya.apps_handler
+        package: dev.apps_handler
         pluginClass: AppsHandlerPlugin

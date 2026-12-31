@@ -22,7 +22,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  apps_handler: ^2.1.0
+  apps_handler: ^2.1.1
 ```
 
 ### Platform Support
